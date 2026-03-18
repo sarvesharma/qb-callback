@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QuickBooks Callback</title>
+</head>
+<body>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const realmId = params.get("realmId");
+
+  if (code) {
+    window.location.href = `http://localhost:8000/callback?code=${code}&realmId=${realmId}`;
+  } else {
+    document.body.innerHTML = "No authorization data received.";
+  }
+</script>
+
+</body>
+</html>
